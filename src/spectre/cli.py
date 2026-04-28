@@ -32,6 +32,23 @@ from .modules import (
     SearchEnginesModule,
     SocialMediaModule,
 )
+from .utils.cli_graphics import (
+    Colors,
+    ICONS,
+    create_progress_bar,
+    get_module_color,
+    print_box,
+    print_error,
+    print_header,
+    print_info,
+    print_logo,
+    print_module_status,
+    print_result_summary,
+    print_separator,
+    print_success,
+    print_warning,
+    print_welcome,
+)
 from .utils.formatters import format_results_json
 from .validators import validate_all_inputs
 
@@ -84,39 +101,39 @@ def template(
     # Handle list operation
     if list:
         templates = manager.list_templates()
-        console.print(f"\n[bold]Available Templates:[/bold]\n")
+        print_header(console, "Available Templates")
         for template in templates:
-            console.print(f"  [cyan]{template.name}[/cyan]: {template.description}")
-        console.print(f"\nTemplates directory: {manager.get_template_path()}")
+            console.print(f"  [{Colors.PRIMARY}]{template.name}[/{Colors.PRIMARY}]: {template.description}")
+        console.print(f"\n[{Colors.DIM}]Templates directory: {manager.get_template_path()}[/{Colors.DIM}]")
         return
     
     # Handle delete operation
     if delete:
         if manager.delete_template(name):
-            console.print(f"[green]Template '{name}' deleted[/green]")
+            print_success(console, f"Template '{name}' deleted")
         else:
-            console.print(f"[red]Template '{name}' not found[/red]")
+            print_error(console, f"Template '{name}' not found")
         return
     
     # Handle save operation (placeholder - needs integration with search)
     if save:
-        console.print("[yellow]To save a template, use the search command with --save-template flag[/yellow]")
+        print_warning(console, "To save a template, use the search command with --save-template flag")
         return
     
     # Default: load and display template details
     template = manager.load_template(name)
     if template:
-        console.print(f"\n[bold]Template: {template.name}[/bold]")
-        console.print(f"Description: {template.description}")
-        console.print(f"Query: {template.query}")
-        console.print(f"Modules: {', '.join(template.modules) if template.modules else 'All'}")
-        console.print(f"Format: {template.format}")
-        console.print(f"Scoring: {'Enabled' if template.scoring_enabled else 'Disabled'}")
-        console.print(f"Deduplication: {'Enabled' if template.deduplication_enabled else 'Disabled'}")
-        console.print(f"Parallel: {'Enabled' if template.parallel else 'Disabled'}")
+        print_header(console, f"Template: {template.name}")
+        console.print(f"[{Colors.DIM}]Description:[/{Colors.DIM}] {template.description}")
+        console.print(f"[{Colors.DIM}]Query:[/{Colors.DIM}] {template.query}")
+        console.print(f"[{Colors.DIM}]Modules:[/{Colors.DIM}] {', '.join(template.modules) if template.modules else 'All'}")
+        console.print(f"[{Colors.DIM}]Format:[/{Colors.DIM}] {template.format}")
+        console.print(f"[{Colors.DIM}]Scoring:[/{Colors.DIM}] {'Enabled' if template.scoring_enabled else 'Disabled'}")
+        console.print(f"[{Colors.DIM}]Deduplication:[/{Colors.DIM}] {'Enabled' if template.deduplication_enabled else 'Disabled'}")
+        console.print(f"[{Colors.DIM}]Parallel:[/{Colors.DIM}] {'Enabled' if template.parallel else 'Disabled'}")
     else:
-        console.print(f"[red]Template '{name}' not found[/red]")
-        console.print(f"Use --list to see available templates")
+        print_error(console, f"Template '{name}' not found")
+        print_info(console, "Use --list to see available templates")
 
 
 @app.command()
@@ -187,8 +204,8 @@ def search(
         loaded_template = manager.load_template(template)
         
         if not loaded_template:
-            console.print(f"[red]Template '{template}' not found[/red]")
-            console.print("Use 'spectre template --list' to see available templates")
+            print_error(console, f"Template '{template}' not found")
+            print_info(console, "Use 'spectre template --list' to see available templates")
             raise typer.Exit(1)
         
         # Apply template query parameters (CLI arguments take precedence)
@@ -228,7 +245,7 @@ def search(
         # Apply template parallel setting if not overridden by CLI
         parallel = loaded_template.parallel
         
-        console.print(f"[cyan]Using template: {template}[/cyan]")
+        print_info(console, f"Using template: {template}")
     
     # Handle batch processing mode
     if batch:
@@ -259,13 +276,13 @@ def search(
     
     # Check if at least one valid identifier was provided
     if not validation["overall"]["valid"]:
-        console.print(f"[red]Error: {validation['overall']['error']}[/red]")
+        print_error(console, validation['overall']['error'])
         raise typer.Exit(1)
     
     # Check individual field validations and report errors
     for field in ["email", "phone", "name", "ip", "username", "domain", "mac_address", "crypto_address", "cve_id", "software"]:
         if validation[field]["error"]:
-            console.print(f"[red]Error in {field}: {validation[field]['error']}[/red]")
+            print_error(console, f"{field}: {validation[field]['error']}")
             raise typer.Exit(1)
     
     # Extract normalized values from validation
@@ -378,14 +395,22 @@ def search(
         else:
             with open(output_file, "w") as f:
                 f.write(output)
-        console.print(f"[green]Results saved to {output_file}[/green]")
+        print_success(console, f"Results saved to {output_file}")
     else:
         if format == "json":
-            console.print("\n[bold]Results:[/bold]")
+            print_header(console, "Results", "Search output in JSON format")
             console.print(output)
         else:
-            console.print(f"\n[green]Results ({format.upper()} format):[/green]")
+            print_header(console, f"Results ({format.upper()})", "Search output in formatted format")
             console.print(output[:500] + "..." if len(output) > 500 else output)
+    
+    # Print result summary
+    print_result_summary(
+        console,
+        total_results=sum(r.results_count for r in results),
+        execution_time=execution_time,
+        modules_run=len(results)
+    )
 
 
 @app.command()
@@ -410,7 +435,8 @@ def config_setup() -> None:
     **Note:** Many modules work without API keys using free tiers, but
     premium data sources require authentication.
     """
-    console.print("[bold blue]Spectre API Key Setup[/bold blue]\n")
+    print_logo(console, small=True)
+    print_header(console, "Spectre API Key Setup", "Configure API keys for premium OSINT services")
     
     config = config_manager.config
     
@@ -447,11 +473,11 @@ def config_setup() -> None:
     for display_name, key_name in api_keys:
         current_value = getattr(config.api_keys, key_name, None)
         if current_value:
-            console.print(f"[dim]{display_name}: [green]✓ configured[/green][/dim]")
+            console.print(f"[{Colors.DIM}]{display_name}: [{Colors.SUCCESS}]✓ configured[/{Colors.SUCCESS}][/{Colors.DIM}]")
         else:
-            console.print(f"[dim]{display_name}: [yellow]✗ not configured[/yellow][/dim]")
+            console.print(f"[{Colors.DIM}]{display_name}: [{Colors.WARNING}]✗ not configured[/{Colors.WARNING}][/{Colors.DIM}]")
     
-    console.print("\n")
+    console.print()
     
     # Ask which keys to configure
     configure = questionary.confirm(
@@ -460,7 +486,7 @@ def config_setup() -> None:
     ).ask()
     
     if not configure:
-        console.print("[yellow]Skipping API key configuration.[/yellow]")
+        print_warning(console, "Skipping API key configuration.")
         return
     
     # Configure each key
@@ -477,9 +503,10 @@ def config_setup() -> None:
             
             if api_key:
                 config_manager.update_api_key(key_name, api_key)
-                console.print(f"[green]✓ {display_name} configured[/green]")
+                print_success(console, f"{display_name} configured")
     
-    console.print(f"\n[green]Configuration saved to {config_manager.config_path}[/green]")
+    print_separator(console)
+    print_success(console, f"Configuration saved to {config_manager.config_path}")
 
 
 @app.command()
@@ -514,10 +541,12 @@ def list_modules() -> None:
     """
     config = config_manager.config
     
-    table = Table(title="Available OSINT Modules")
-    table.add_column("Module", style="cyan")
-    table.add_column("Description", style="white")
-    table.add_column("Status", style="green")
+    print_header(console, "Available OSINT Modules", "OSINT data sources and their status")
+    
+    table = Table(title="", show_header=True, header_style=f"bold {Colors.PRIMARY}")
+    table.add_column("Module", style=Colors.PRIMARY, width=20)
+    table.add_column("Description", style="white", width=50)
+    table.add_column("Status", width=12)
     
     modules = [
         ("search_engines", "Search engines (Google, Bing, DuckDuckGo, Yandex)", config.modules.search_engines),
@@ -527,11 +556,21 @@ def list_modules() -> None:
         ("dns_domain", "DNS and domain services (WhoisXML, Shodan, SecurityTrails, Censys)", config.modules.dns_domain),
         ("phone_lookup", "Phone lookup services (NumVerify, Twilio, TrueCaller)", config.modules.phone_lookup),
         ("people_search", "People search services (Whitepages, Pipl, FullContact, Clearbit)", config.modules.people_search),
+        ("ip_lookup", "IP geolocation and threat intelligence", config.modules.ip_lookup),
+        ("username_search", "Username search across platforms", config.modules.username_search),
+        ("domain_whois", "Domain registration information", config.modules.domain_whois),
+        ("ssl_cert", "SSL/TLS certificate information", config.modules.ssl_cert),
+        ("crypto_address", "Cryptocurrency wallet lookup", config.modules.crypto_address),
+        ("mac_address", "MAC address vendor identification", config.modules.mac_address),
+        ("cve_lookup", "Security vulnerability information", config.modules.cve_lookup),
+        ("ip_reputation", "IP threat intelligence and blacklists", config.modules.ip_reputation),
     ]
     
     for name, description, enabled in modules:
-        status = "✓ enabled" if enabled else "✗ disabled"
-        table.add_row(name, description, status)
+        status_icon = ICONS['success'] if enabled else ICONS['error']
+        status_color = Colors.SUCCESS if enabled else Colors.ERROR
+        status_text = f"[{status_color}]{status_icon} {'enabled' if enabled else 'disabled'}[/{status_color}]"
+        table.add_row(name, description, status_text)
     
     console.print(table)
 
@@ -561,14 +600,16 @@ def cache_stats() -> None:
     
     stats = cache_manager.get_stats()
     
-    table = Table(title="Cache Statistics")
-    table.add_column("Metric", style="cyan")
+    print_header(console, "Cache Statistics", "Result cache usage and configuration")
+    
+    table = Table(title="", show_header=True, header_style=f"bold {Colors.PRIMARY}")
+    table.add_column("Metric", style=Colors.PRIMARY, width=20)
     table.add_column("Value", style="white")
     
     table.add_row("Cache Directory", stats["cache_dir"])
-    table.add_row("Size (MB)", str(stats["size_mb"]))
+    table.add_row("Size (MB)", f"{stats['size_mb']:.2f}")
     table.add_row("Entry Count", str(stats["entry_count"]))
-    table.add_row("Enabled", "Yes" if stats["enabled"] else "No")
+    table.add_row("Enabled", f"{ICONS['success']} Yes" if stats["enabled"] else f"{ICONS['error']} No")
     table.add_row("TTL (hours)", str(stats["ttl_hours"]))
     
     console.print(table)
@@ -604,10 +645,10 @@ def clear_cache(
     
     if module:
         cache_manager.clear_module(module)
-        console.print(f"[green]✓ Cache cleared for module: {module}[/green]")
+        print_success(console, f"Cache cleared for module: {module}")
     else:
         cache_manager.clear()
-        console.print("[green]✓ All cache cleared[/green]")
+        print_success(console, "All cache cleared")
     
     cache_manager.close()
 
@@ -643,23 +684,25 @@ def history_list(
     entries = history_manager.get_entries(limit)
     
     if not entries:
-        console.print("[yellow]No search history found[/yellow]")
+        print_warning(console, "No search history found")
         return
     
-    table = Table(title="Search History")
-    table.add_column("ID", style="cyan")
-    table.add_column("Timestamp", style="white")
-    table.add_column("Query", style="white")
-    table.add_column("Time (s)", style="green")
-    table.add_column("Results", style="green")
+    print_header(console, "Search History", f"Showing last {limit} entries")
+    
+    table = Table(title="", show_header=True, header_style=f"bold {Colors.PRIMARY}")
+    table.add_column("ID", style=Colors.PRIMARY, width=6)
+    table.add_column("Timestamp", style="white", width=20)
+    table.add_column("Query", style="white", width=40)
+    table.add_column("Time (s)", style=Colors.SUCCESS, width=10)
+    table.add_column("Results", style=Colors.SUCCESS, width=8)
     
     for entry in entries:
         query_str = ", ".join([f"{k}={v}" for k, v in entry.query.items() if v])
         table.add_row(
             str(entry.id),
             entry.timestamp[:19],  # Truncate microseconds
-            query_str[:50] + "..." if len(query_str) > 50 else query_str,
-            str(entry.execution_time),
+            query_str[:38] + "..." if len(query_str) > 38 else query_str,
+            f"{entry.execution_time:.2f}",
             str(entry.results_count),
         )
     
@@ -691,18 +734,19 @@ def history_show(
     entry = history_manager.get_entry(entry_id)
     
     if not entry:
-        console.print(f"[red]History entry {entry_id} not found[/red]")
+        print_error(console, f"History entry {entry_id} not found")
         raise typer.Exit(1)
     
-    console.print(f"\n[bold]History Entry #{entry.id}[/bold]")
-    console.print(f"Timestamp: {entry.timestamp}")
-    console.print(f"Execution Time: {entry.execution_time}s")
-    console.print(f"Results Count: {entry.results_count}")
-    console.print(f"Modules Run: {entry.modules_run}")
-    console.print(f"\n[bold]Query:[/bold]")
+    print_header(console, f"History Entry #{entry.id}", "Detailed search information")
+    console.print(f"[{Colors.DIM}]Timestamp:[/{Colors.DIM}] {entry.timestamp}")
+    console.print(f"[{Colors.DIM}]Execution Time:[/{Colors.DIM}] {entry.execution_time}s")
+    console.print(f"[{Colors.DIM}]Results Count:[/{Colors.DIM}] {entry.results_count}")
+    console.print(f"[{Colors.DIM}]Modules Run:[/{Colors.DIM}] {entry.modules_run}")
+    console.print()
+    print_header(console, "Query Parameters")
     for key, value in entry.query.items():
         if value:
-            console.print(f"  {key}: {value}")
+            console.print(f"  [{Colors.PRIMARY}]{key}:[/{Colors.PRIMARY}] {value}")
 
 
 @app.command()
@@ -726,7 +770,7 @@ def history_clear() -> None:
     history_manager = HistoryManager(config.history)
     
     history_manager.clear()
-    console.print("[green]✓ Search history cleared[/green]")
+    print_success(console, "Search history cleared")
 
 
 @app.command()
@@ -751,16 +795,18 @@ def history_stats() -> None:
     
     stats = history_manager.get_stats()
     
-    table = Table(title="History Statistics")
-    table.add_column("Metric", style="cyan")
+    print_header(console, "History Statistics", "Aggregate search history metrics")
+    
+    table = Table(title="", show_header=True, header_style=f"bold {Colors.PRIMARY}")
+    table.add_column("Metric", style=Colors.PRIMARY, width=25)
     table.add_column("Value", style="white")
     
     table.add_row("History File", stats["history_file"])
     table.add_row("Total Entries", str(stats["total_entries"]))
     table.add_row("Max Entries", str(stats["max_entries"]))
-    table.add_row("Avg Execution Time (s)", str(stats["avg_execution_time"]))
-    table.add_row("Avg Results Count", str(stats["avg_results_count"]))
-    table.add_row("Enabled", "Yes" if stats["enabled"] else "No")
+    table.add_row("Avg Execution Time (s)", f"{stats['avg_execution_time']:.2f}")
+    table.add_row("Avg Results Count", f"{stats['avg_results_count']:.1f}")
+    table.add_row("Enabled", f"{ICONS['success']} Yes" if stats["enabled"] else f"{ICONS['error']} No")
     
     console.print(table)
 
