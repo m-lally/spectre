@@ -283,15 +283,15 @@ def print_result_summary(console: Console, total_results: int, execution_time: f
     print_separator(console)
     
     summary = Text()
-    summary.append(f"{ICONS['chart']} Results Summary\n", style=f"bold {Colors.PRIMARY}")
+    summary.append(f"{ICONS['chart']} Results Summary\n\n", style=f"bold {Colors.PRIMARY}")
     summary.append(f"  {ICONS['database']} Total Results: ", style=Colors.DIM)
-    summary.append(f"{total_results}\n", style=f"bold {Colors.SUCCESS}")
+    summary.append(f"{total_results}\n\n", style=f"bold {Colors.SUCCESS}")
     summary.append(f"  {ICONS['time']} Execution Time: ", style=Colors.DIM)
-    summary.append(f"{execution_time:.2f}s\n", style=f"bold {Colors.INFO}")
+    summary.append(f"{execution_time:.2f}s\n\n", style=f"bold {Colors.INFO}")
     summary.append(f"  {ICONS['gear']} Modules Run: ", style=Colors.DIM)
     summary.append(f"{modules_run}\n", style=f"bold {Colors.PRIMARY}")
     
-    console.print(Panel(summary, border_style=Colors.PRIMARY))
+    console.print(Panel(summary, border_style=Colors.PRIMARY, padding=(1, 2)))
 
 
 def print_welcome(console: Console) -> None:

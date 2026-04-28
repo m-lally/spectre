@@ -27,10 +27,12 @@ from .modules import (
     DataBreachesModule,
     DNSDomainModule,
     EmailReputationModule,
+    ModuleResult,
     PeopleSearchModule,
     PhoneLookupModule,
     SearchEnginesModule,
     SocialMediaModule,
+    get_enabled_modules,
 )
 from .utils.cli_graphics import (
     Colors,
@@ -876,12 +878,12 @@ async def _run_sequential_modules(query, modules, cache_manager, progress_logger
     results = []
     
     for module in modules:
-        progress_logger.start_module(module.name)
+        progress_logger.module_start(module.name)
         
         # Check cache first
         cached_result = cache_manager.get(query, module.name)
         if cached_result:
-            progress_logger.module_complete(module.name, cached=True)
+            progress_logger.module_complete(module.name)
             results.append(ModuleResult(
                 module_name=module.name,
                 success=True,
@@ -919,12 +921,12 @@ async def _run_parallel_modules(query, modules, cache_manager, progress_logger):
     import asyncio
     
     async def run_single_module(module):
-        progress_logger.start_module(module.name)
+        progress_logger.module_start(module.name)
         
         # Check cache first
         cached_result = cache_manager.get(query, module.name)
         if cached_result:
-            progress_logger.module_complete(module.name, cached=True)
+            progress_logger.module_complete(module.name)
             return ModuleResult(
                 module_name=module.name,
                 success=True,
