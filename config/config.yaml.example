@@ -1,0 +1,57 @@
+# Spectre OSINT Configuration
+# Copy this file to ~/.spectre/config.yaml and fill in your API keys
+
+api_keys:
+  # Search Engines
+  google_search: ""  # Get from https://developers.google.com/custom-search/v1/overview
+  google_cx: ""      # Custom Search Engine ID
+  bing_search: ""    # Get from https://www.microsoft.com/en-us/bing/apis/bing-web-search-api
+
+  # Social Media
+  twitter: ""        # Get from https://developer.twitter.com/
+  linkedin: ""      # Get from https://developer.linkedin.com/
+  facebook: ""      # Get from https://developers.facebook.com/
+  instagram: ""     # Get from https://developers.facebook.com/
+  reddit: ""        # Get from https://www.reddit.com/dev/api/
+
+  # Data Breaches
+  haveibeenpwned: ""  # Get from https://haveibeenpwned.com/API/Key
+  breachdirectory: "" # Get from https://breachdirectory.org/
+  dehashed: ""        # Get from https://dehashed.com/
+
+  # Email Reputation
+  virustotal: ""    # Get from https://www.virustotal.com/
+  abuseipdb: ""     # Get from https://www.abuseipdb.com/
+  emailrep: ""      # Get from https://emailrep.io/
+  hunter: ""        # Get from https://hunter.io/
+
+  # DNS/Domain
+  whoisxml: ""       # Get from https://www.whoisxmlapi.com/
+  shodan: ""         # Get from https://developer.shodan.io/
+  securitytrails: "" # Get from https://securitytrails.com/
+  censys: ""         # Get from https://censys.io/
+
+  # Phone Lookup
+  numverify: ""   # Get from https://numverify.com/
+  twilio: ""      # Get from https://www.twilio.com/
+  truecaller: ""  # Get from https://developer.truecaller.com/
+
+  # People Search
+  whitepages: ""  # Get from https://developer.whitepages.com/
+  pipl: ""        # Get from https://pipl.com/
+  fullcontact: "" # Get from https://www.fullcontact.com/
+  clearbit: ""    # Get from https://clearbit.com/
+
+modules:
+  search_engines: true
+  social_media: true
+  data_breaches: true
+  email_reputation: true
+  dns_domain: true
+  phone_lookup: true
+  people_search: true
+
+output:
+  format: json
+  verbose: true
+  include_raw: false
