@@ -22,7 +22,7 @@ async def test_ssl_cert_real_world():
     module = SSLCertModule(config={"enabled": True})
     
     # Real domain: google.com
-    result = await module.search(domain="google.com")
+    result = await module.search({"domain": "google.com"})
     
     # Check result structure
     assert hasattr(result, "module_name")
@@ -37,7 +37,7 @@ async def test_ssl_cert_github():
     module = SSLCertModule(config={"enabled": True})
     
     # Real domain: github.com
-    result = await module.search(domain="github.com")
+    result = await module.search({"domain": "github.com"})
     
     # Check result structure
     assert hasattr(result, "module_name")
@@ -51,7 +51,7 @@ async def test_ssl_cert_invalid_domain():
     """Test with invalid domain."""
     module = SSLCertModule(config={"enabled": True})
     
-    result = await module.search(domain="invalid-domain-that-does-not-exist-12345.com")
+    result = await module.search({"domain": "invalid-domain-that-does-not-exist-12345.com"})
     
     # Should handle gracefully
     assert hasattr(result, "module_name")
@@ -66,7 +66,7 @@ async def test_ssl_cert_subdomain():
     module = SSLCertModule(config={"enabled": True})
     
     # Real subdomain: www.example.com
-    result = await module.search(domain="www.example.com")
+    result = await module.search({"domain": "www.example.com"})
     
     # Check result structure
     assert hasattr(result, "module_name")

@@ -21,7 +21,8 @@ class TestAPIEndpoints:
             json={
                 "email": "test@example.com",
                 "no_scoring": True,
-                "no_cache": True
+                "no_cache": True,
+                "no_history": True
             }
         )
         
@@ -44,7 +45,8 @@ class TestAPIEndpoints:
             "/api/v1/search",
             json={
                 "email": "invalid-email",
-                "no_scoring": True
+                "no_scoring": True,
+                "no_history": True
             }
         )
         
@@ -58,7 +60,8 @@ class TestAPIEndpoints:
             json={
                 "phone": "+14155552671",
                 "no_scoring": True,
-                "no_cache": True
+                "no_cache": True,
+                "no_history": True
             }
         )
         
@@ -72,7 +75,8 @@ class TestAPIEndpoints:
             json={
                 "name": "John Doe",
                 "no_scoring": True,
-                "no_cache": True
+                "no_cache": True,
+                "no_history": True
             }
         )
         
@@ -88,7 +92,8 @@ class TestAPIEndpoints:
                 "phone": "+14155552671",
                 "name": "John Doe",
                 "no_scoring": True,
-                "no_cache": True
+                "no_cache": True,
+                "no_history": True
             }
         )
         
@@ -153,7 +158,8 @@ class TestAPIEndpoints:
                 "email": "test@example.com",
                 "no_scoring": False,
                 "min_score": 50,
-                "no_cache": True
+                "no_cache": True,
+                "no_history": True
             }
         )
         
@@ -168,7 +174,8 @@ class TestAPIEndpoints:
                 "email": "test@example.com",
                 "format": "json",
                 "no_scoring": True,
-                "no_cache": True
+                "no_cache": True,
+                "no_history": True
             }
         )
         

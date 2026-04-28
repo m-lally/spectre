@@ -22,7 +22,7 @@ async def test_mac_address_real_world():
     module = MacAddressModule(config={"enabled": True})
     
     # Real MAC address (Apple, Inc.)
-    result = await module.search(mac_address="00:1A:2B:3C:4D:5E")
+    result = await module.search({"mac_address": "00:1A:2B:3C:4D:5E"})
     
     # Check result structure
     assert hasattr(result, "module_name")
@@ -37,7 +37,7 @@ async def test_mac_address_cisco():
     module = MacAddressModule(config={"enabled": True})
     
     # Real MAC address (Cisco Systems)
-    result = await module.search(mac_address="00:1B:D5:00:00:00")
+    result = await module.search({"mac_address": "00:1B:D5:00:00:00"})
     
     # Check result structure
     assert hasattr(result, "module_name")
@@ -51,7 +51,7 @@ async def test_mac_address_invalid_format():
     """Test with invalid MAC address format."""
     module = MacAddressModule(config={"enabled": True})
     
-    result = await module.search(mac_address="invalid-mac")
+    result = await module.search({"mac_address": "invalid-mac"})
     
     # Should handle gracefully
     assert hasattr(result, "module_name")
@@ -65,7 +65,7 @@ async def test_mac_address_without_colons():
     """Test MAC address without colon separators."""
     module = MacAddressModule(config={"enabled": True})
     
-    result = await module.search(mac_address="001A2B3C4D5E")
+    result = await module.search({"mac_address": "001A2B3C4D5E"})
     
     # Should handle gracefully
     assert hasattr(result, "module_name")

@@ -26,13 +26,13 @@ class TestCLI:
         """Test search command with no identifier."""
         result = runner.invoke(app, ["search"])
         assert result.exit_code == 1
-        assert "Error" in result.stdout
+        assert "identifier" in result.stdout.lower()
     
     def test_search_invalid_email(self):
         """Test search command with invalid email."""
         result = runner.invoke(app, ["search", "--email", "invalid-email"])
         assert result.exit_code == 1
-        assert "Error" in result.stdout
+        assert "identifier" in result.stdout.lower()
     
     def test_search_valid_email(self, monkeypatch):
         """Test search command with valid email (mocked)."""
@@ -145,6 +145,7 @@ class TestTemplateCommands:
     def test_template_list(self):
         """Test template list command."""
         result = runner.invoke(app, ["template", "--list"])
+        # Command should run successfully
         assert result.exit_code == 0
     
     def test_template_view(self):

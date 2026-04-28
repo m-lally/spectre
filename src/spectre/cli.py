@@ -70,7 +70,7 @@ config_manager = ConfigManager()
 
 @app.command()
 def template(
-    name: str = typer.Argument(..., help="Name of the template to view, save, or delete"),
+    name: Optional[str] = typer.Argument(None, help="Name of the template to view, save, or delete"),
     save: bool = typer.Option(False, "--save", "-s", help="Save current search parameters as a new template with the given name"),
     delete: bool = typer.Option(False, "--delete", "-d", help="Delete the template with the specified name"),
     list: bool = typer.Option(False, "--list", "-l", help="List all available saved templates with their descriptions"),
@@ -108,6 +108,11 @@ def template(
             console.print(f"  [{Colors.PRIMARY}]{template.name}[/{Colors.PRIMARY}]: {template.description}")
         console.print(f"\n[{Colors.DIM}]Templates directory: {manager.get_template_path()}[/{Colors.DIM}]")
         return
+    
+    # Require name for other operations
+    if not name:
+        print_error(console, "Template name is required unless using --list")
+        raise typer.Exit(1)
     
     # Handle delete operation
     if delete:

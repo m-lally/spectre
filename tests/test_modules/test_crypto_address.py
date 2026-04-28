@@ -23,10 +23,10 @@ async def test_crypto_btc_address():
     module = CryptoAddressModule(config={"enabled": True})
     
     # Real Bitcoin genesis block address
-    result = await module.search(
-        crypto_address="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
-        crypto_type="btc"
-    )
+    result = await module.search({
+        "crypto_address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+        "crypto_type": "btc"
+    })
     
     # Check result structure
     assert hasattr(result, "module_name")
@@ -42,10 +42,10 @@ async def test_crypto_eth_address():
     module = CryptoAddressModule(config={"enabled": True})
     
     # Real Ethereum address (Vitalik Buterin's donation address)
-    result = await module.search(
-        crypto_address="0xab5801a7D398351b8bE11C439e05C5B3259aeC9B",
-        crypto_type="eth"
-    )
+    result = await module.search({
+        "crypto_address": "0xab5801a7D398351b8bE11C439e05C5B3259aeC9B",
+        "crypto_type": "eth"
+    })
     
     # Check result structure
     assert hasattr(result, "module_name")
@@ -59,10 +59,10 @@ async def test_crypto_invalid_address():
     """Test with invalid crypto address."""
     module = CryptoAddressModule(config={"enabled": True})
     
-    result = await module.search(
-        crypto_address="invalid_address",
-        crypto_type="btc"
-    )
+    result = await module.search({
+        "crypto_address": "invalid_address",
+        "crypto_type": "btc"
+    })
     
     # Should handle gracefully
     assert hasattr(result, "module_name")

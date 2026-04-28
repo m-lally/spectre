@@ -18,7 +18,7 @@ def test_e2e_search_with_valid_email():
     import spectre.cli
     from spectre.modules.base import ModuleResult
     
-    async def mock_run_search(query, config, progress_logger):
+    async def mock_run_search(query, config, progress_logger, cache_config=None, parallel=True):
         return [
             ModuleResult(
                 module_name="search_engines",
@@ -60,7 +60,7 @@ def test_e2e_search_with_phone():
     import spectre.cli
     from spectre.modules.base import ModuleResult
     
-    async def mock_run_search(query, config, progress_logger):
+    async def mock_run_search(query, config, progress_logger, cache_config=None, parallel=True):
         return [
             ModuleResult(
                 module_name="phone_lookup",
@@ -89,7 +89,7 @@ def test_e2e_search_with_name():
     import spectre.cli
     from spectre.modules.base import ModuleResult
     
-    async def mock_run_search(query, config, progress_logger):
+    async def mock_run_search(query, config, progress_logger, cache_config=None, parallel=True):
         return [
             ModuleResult(
                 module_name="social_media",
@@ -118,7 +118,7 @@ def test_e2e_search_with_multiple_identifiers():
     import spectre.cli
     from spectre.modules.base import ModuleResult
     
-    async def mock_run_search(query, config, progress_logger):
+    async def mock_run_search(query, config, progress_logger, cache_config=None, parallel=True):
         return [
             ModuleResult(
                 module_name="search_engines",
@@ -162,7 +162,7 @@ def test_e2e_search_with_output_file():
     import spectre.cli
     from spectre.modules.base import ModuleResult
     
-    async def mock_run_search(query, config, progress_logger):
+    async def mock_run_search(query, config, progress_logger, cache_config=None, parallel=True):
         return [
             ModuleResult(
                 module_name="search_engines",
@@ -210,7 +210,7 @@ def test_e2e_search_with_errors():
     import spectre.cli
     from spectre.modules.base import ModuleResult
     
-    async def mock_run_search(query, config, progress_logger):
+    async def mock_run_search(query, config, progress_logger, cache_config=None, parallel=True):
         return [
             ModuleResult(
                 module_name="search_engines",

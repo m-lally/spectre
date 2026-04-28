@@ -22,7 +22,7 @@ async def test_cve_lookup_real_world():
     module = CVELookupModule(config={"enabled": True})
     
     # Real CVE: Microsoft Exchange Server remote code execution
-    result = await module.search(cve_id="CVE-2023-23397")
+    result = await module.search({"cve_id": "CVE-2023-23397"})
     
     # Check result structure
     assert hasattr(result, "module_name")
@@ -37,7 +37,7 @@ async def test_cve_lookup_log4j():
     module = CVELookupModule(config={"enabled": True})
     
     # Real CVE: Log4Shell
-    result = await module.search(cve_id="CVE-2021-44228")
+    result = await module.search({"cve_id": "CVE-2021-44228"})
     
     # Check result structure
     assert hasattr(result, "module_name")
@@ -52,7 +52,7 @@ async def test_software_lookup():
     module = CVELookupModule(config={"enabled": True})
     
     # Real software: Apache Tomcat
-    result = await module.search(software="Apache Tomcat")
+    result = await module.search({"software": "Apache Tomcat"})
     
     # Check result structure
     assert hasattr(result, "module_name")
@@ -66,7 +66,7 @@ async def test_cve_invalid_format():
     """Test with invalid CVE format."""
     module = CVELookupModule(config={"enabled": True})
     
-    result = await module.search(cve_id="INVALID-CVE")
+    result = await module.search({"cve_id": "INVALID-CVE"})
     
     # Should handle gracefully
     assert hasattr(result, "module_name")
@@ -80,7 +80,7 @@ async def test_cve_not_found():
     """Test with non-existent CVE."""
     module = CVELookupModule(config={"enabled": True})
     
-    result = await module.search(cve_id="CVE-9999-99999")
+    result = await module.search({"cve_id": "CVE-9999-99999"})
     
     # Should handle gracefully
     assert hasattr(result, "module_name")
