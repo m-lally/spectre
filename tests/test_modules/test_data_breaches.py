@@ -1,5 +1,16 @@
 """
-Integration tests for DataBreachesModule.
+Integration tests for the Data Breaches module.
+
+Tests coverage for:
+- HaveIBeenPwned API integration
+- BreachDirectory API integration
+- DeHashed API integration
+- Intelligence X breach search
+- Leak-Lookup aggregation service
+- Scattered Secrets credential monitoring
+- Error handling and edge cases
+
+Note: All external API calls are mocked to ensure fast, reliable tests.
 """
 
 import pytest

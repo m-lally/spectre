@@ -53,6 +53,7 @@ class SearchRequest(BaseModel):
     min_score: Optional[int] = None
     no_deduplication: bool = False
     no_cache: bool = False
+    no_history: bool = False
 
 
 class SearchResponse(BaseModel):
@@ -493,13 +494,14 @@ async def search(request: SearchRequest):
                 execution_time_ms=0.0,
             ))
     
-    # Save search to history
-    history_manager.add_entry(
-        query=query,
-        execution_time=sum(r.execution_time_ms for r in results) / 1000,
-        results_count=sum(r.results_count for r in results),
-        modules_run=len(results),
-    )
+    # Save search to history (unless disabled)
+    if not request.no_history:
+        history_manager.add_entry(
+            query=query,
+            execution_time=sum(r.execution_time_ms for r in results) / 1000,
+            results_count=sum(r.results_count for r in results),
+            modules_run=len(results),
+        )
     
     cache_manager.close()
     

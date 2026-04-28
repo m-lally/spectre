@@ -57,6 +57,16 @@ class APIKeys(BaseModel):
     haveibeenpwned: Optional[str] = Field(default=None, description="HaveIBeenPwned API key")
     breachdirectory: Optional[str] = Field(default=None, description="BreachDirectory API key")
     dehashed: Optional[str] = Field(default=None, description="DeHashed API key")
+    intelx: Optional[str] = Field(default=None, description="Intelligence X API key")
+    leaklookup: Optional[str] = Field(default=None, description="Leak-Lookup API key")
+    scatteredsecrets: Optional[str] = Field(default=None, description="Scattered Secrets API key")
+    reacher: Optional[str] = Field(default=None, description="Reacher.email API key")
+    neverbounce: Optional[str] = Field(default=None, description="NeverBounce API key")
+    zerobounce: Optional[str] = Field(default=None, description="ZeroBounce API key")
+    threatcrowd: Optional[str] = Field(default=None, description="ThreatCrowd API key")
+    censys_id: Optional[str] = Field(default=None, description="Censys API ID")
+    censys_secret: Optional[str] = Field(default=None, description="Censys API Secret")
+    certspotter: Optional[str] = Field(default=None, description="CertSpotter API key")
 
 
 class ModuleConfig(BaseModel):
@@ -83,6 +93,8 @@ class ModuleConfig(BaseModel):
     mac_address: bool = Field(default=True, description="Enable MAC address vendor lookup")
     cve_lookup: bool = Field(default=True, description="Enable CVE/vulnerability lookup")
     ip_reputation: bool = Field(default=True, description="Enable IP reputation/threat intelligence")
+    dark_web: bool = Field(default=True, description="Enable dark web intelligence searches")
+    cert_transparency: bool = Field(default=True, description="Enable certificate transparency monitoring")
 
 
 class OutputConfig(BaseModel):

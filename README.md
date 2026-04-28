@@ -4,18 +4,20 @@ A production-ready command-line tool for deep OSINT (Open Source Intelligence) a
 
 ## Features
 
-- **Multi-source OSINT**: Search across 25+ OSINT databases and services
+- **Multi-source OSINT**: Search across 35+ OSINT databases and services
 - **Flexible Input**: Search by email, phone number, name, IP, username, domain, MAC address, crypto address, CVE ID, or software
 - **Comprehensive Modules**:
   - Search Engines (Google, Bing, DuckDuckGo, Yandex)
-  - Social Media (Twitter, LinkedIn, Facebook, Instagram, Reddit)
-  - Data Breaches (HaveIBeenPwned, BreachDirectory, DeHashed)
-  - Email Reputation (VirusTotal, AbuseIPDB, EmailRep, Hunter)
+  - Social Media (Twitter, LinkedIn, Facebook, Instagram, Reddit, GitHub, TikTok, Pinterest, YouTube, Discord, Telegram, Snapchat, Twitch, Medium, Dev.to)
+  - Data Breaches (HaveIBeenPwned, BreachDirectory, DeHashed, Intelligence X, Leak-Lookup, Scattered Secrets)
+  - Email Reputation (VirusTotal, EmailRep, Hunter, Reacher, NeverBounce, ZeroBounce)
   - DNS/Domain (WhoisXML, Shodan, SecurityTrails, Censys)
   - Phone Lookup (NumVerify, Twilio, TrueCaller)
   - People Search (Whitepages, Pipl, FullContact, Clearbit)
   - Domain WHOIS (WHOIS XML API, RDAP)
   - SSL Certificates (Certificate transparency data)
+  - Certificate Transparency (crt.sh, Censys, CertSpotter, Facebook CT)
+  - Dark Web Intelligence (Intelligence X dark web, credential leaks, paste monitoring, threat intel)
   - Cryptocurrency (Bitcoin, Ethereum blockchain lookup)
   - MAC Address (Hardware vendor identification)
   - CVE Lookup (NIST NVD vulnerability database)
@@ -617,12 +619,17 @@ Many OSINT services require API keys. Here's where to get them:
 - **HaveIBeenPwned**: https://haveibeenpwned.com/API/Key
 - **BreachDirectory**: https://breachdirectory.org/
 - **DeHashed**: https://dehashed.com/
+- **Intelligence X**: https://intelx.io/
+- **Leak-Lookup**: https://leak-lookup.com/
+- **Scattered Secrets**: https://scatteredsecrets.com/
 
 ### Email Reputation
 - **VirusTotal**: https://www.virustotal.com/
-- **AbuseIPDB**: https://www.abuseipdb.com/
-- **EmailRep**: https://emailrep.io/
+- **EmailRep**: https://emailrep.io/ (free tier available)
 - **Hunter.io**: https://hunter.io/
+- **Reacher.email**: https://reacher.email/ (free tier available)
+- **NeverBounce**: https://neverbounce.com/
+- **ZeroBounce**: https://www.zerobounce.net/
 
 ### DNS/Domain
 - **WhoisXML**: https://www.whoisxmlapi.com/
@@ -640,6 +647,15 @@ Many OSINT services require API keys. Here's where to get them:
 - **Pipl**: https://pipl.com/
 - **FullContact**: https://www.fullcontact.com/
 - **Clearbit**: https://clearbit.com/
+
+### Dark Web Intelligence
+- **Intelligence X**: https://intelx.io/ (dark web search)
+- **ThreatCrowd**: https://www.threatcrowd.org/ (free threat intel)
+
+### Certificate Transparency
+- **crt.sh**: https://crt.sh/ (free, no API key required)
+- **Censys**: https://censys.io/ (requires API ID and Secret)
+- **CertSpotter**: https://sslmate.com/certspotter/ (free tier available)
 
 ## Output Format
 

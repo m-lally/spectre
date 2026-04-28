@@ -15,21 +15,34 @@ api_keys:
   reddit: ""        # Get from https://www.reddit.com/dev/api/
 
   # Data Breaches
-  haveibeenpwned: ""  # Get from https://haveibeenpwned.com/API/Key
-  breachdirectory: "" # Get from https://breachdirectory.org/
-  dehashed: ""        # Get from https://dehashed.com/
+  haveibeenpwned: ""    # Get from https://haveibeenpwned.com/API/Key
+  breachdirectory: ""   # Get from https://breachdirectory.org/
+  dehashed: ""          # Get from https://dehashed.com/
+  intelx: ""           # Get from https://intelx.io/
+  leaklookup: ""        # Get from https://leak-lookup.com/
+  scatteredsecrets: ""  # Get from https://scatteredsecrets.com/
 
   # Email Reputation
-  virustotal: ""    # Get from https://www.virustotal.com/
-  abuseipdb: ""     # Get from https://www.abuseipdb.com/
-  emailrep: ""      # Get from https://emailrep.io/
-  hunter: ""        # Get from https://hunter.io/
+  virustotal: ""   # Get from https://www.virustotal.com/
+  emailrep: ""     # Get from https://emailrep.io/ (free tier available)
+  hunter: ""       # Get from https://hunter.io/
+  reacher: ""      # Get from https://reacher.email/ (free tier available)
+  neverbounce: ""  # Get from https://neverbounce.com/
+  zerobounce: ""   # Get from https://www.zerobounce.net/
 
   # DNS/Domain
-  whoisxml: ""       # Get from https://www.whoisxmlapi.com/
-  shodan: ""         # Get from https://developer.shodan.io/
-  securitytrails: "" # Get from https://securitytrails.com/
-  censys: ""         # Get from https://censys.io/
+  whoisxml: ""        # Get from https://www.whoisxmlapi.com/
+  shodan: ""          # Get from https://developer.shodan.io/
+  securitytrails: ""  # Get from https://securitytrails.com/
+  censys: ""          # Legacy Censys API key (use censys_id/secret below)
+  censys_id: ""       # Get from https://censys.io/ (API ID)
+  censys_secret: ""    # Get from https://censys.io/ (API Secret)
+
+  # Dark Web Intelligence
+  threatcrowd: ""     # Get from https://www.threatcrowd.org/ (free)
+
+  # Certificate Transparency
+  certspotter: ""     # Get from https://sslmate.com/certspotter/ (free tier)
 
   # Phone Lookup
   numverify: ""   # Get from https://numverify.com/
@@ -50,6 +63,16 @@ modules:
   dns_domain: true
   phone_lookup: true
   people_search: true
+  username_search: true
+  domain_whois: true
+  ssl_cert: true
+  crypto_address: true
+  mac_address: true
+  cve_lookup: true
+  ip_lookup: true
+  ip_reputation: true
+  dark_web: true           # Enable dark web intelligence searches
+  cert_transparency: true  # Enable certificate transparency monitoring
 
 output:
   format: json

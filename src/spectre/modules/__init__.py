@@ -5,8 +5,10 @@ Each module handles a specific category of OSINT data gathering.
 """
 
 from .base import BaseModule, ModuleResult
+from .cert_transparency import CertTransparencyModule
 from .cve_lookup import CVELookupModule
 from .crypto_address import CryptoAddressModule
+from .dark_web import DarkWebModule
 from .data_breaches import DataBreachesModule
 from .dns_domain import DNSDomainModule
 from .domain_whois import DomainWhoisModule
@@ -24,8 +26,10 @@ from .username_search import UsernameSearchModule
 __all__ = [
     "BaseModule",
     "ModuleResult",
+    "CertTransparencyModule",
     "CVELookupModule",
     "CryptoAddressModule",
+    "DarkWebModule",
     "DataBreachesModule",
     "DNSDomainModule",
     "DomainWhoisModule",
@@ -84,5 +88,9 @@ def get_enabled_modules(config):
         modules.append(CVELookupModule(config.api_keys.model_dump()))
     if config.modules.ip_reputation:
         modules.append(IPReputationModule(config.api_keys.model_dump()))
+    if getattr(config.modules, 'dark_web', False):
+        modules.append(DarkWebModule(config.api_keys.model_dump()))
+    if getattr(config.modules, 'cert_transparency', False):
+        modules.append(CertTransparencyModule(config.api_keys.model_dump()))
     
     return modules

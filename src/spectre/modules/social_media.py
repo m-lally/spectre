@@ -1,7 +1,31 @@
 """
 Social media OSINT module.
 
-Searches for profiles and information across social media platforms.
+Searches for profiles and information across major social media platforms.
+This module combines API-based searches with generic username enumeration across
+multiple platforms to maximize coverage.
+
+Supported Platforms (API-based):
+- Twitter/X: User profile and tweet search (requires API key)
+- LinkedIn: Professional profile search (requires API key)
+- Facebook: Profile and page search (requires API key)
+- Instagram: Profile search (requires API key)
+- Reddit: User profile and post history (requires API key)
+- GitHub: User profiles, repositories, and commits (free API)
+
+Generic Username Search (no API required):
+- TikTok, Pinterest, YouTube
+- Discord, Telegram, Snapchat
+- Twitch, Medium, Dev.to, GitLab
+
+Search Methods:
+- Username/handle enumeration across platforms
+- Email-to-profile matching (where supported)
+- Commit history search (GitHub)
+- Profile existence verification
+
+Note: Many platforms require API keys for full access. GitHub offers
+a free public API with rate limits.
 """
 
 import time
@@ -19,7 +43,7 @@ class SocialMediaModule(BaseModule):
     
     @property
     def description(self) -> str:
-        return "Social media platforms (Twitter, LinkedIn, Facebook, Instagram, Reddit)"
+        return "Social media platforms (Twitter, LinkedIn, Facebook, Instagram, Reddit, GitHub, TikTok, Pinterest, YouTube, Discord, Telegram)"
     
     async def search(
         self,
@@ -62,6 +86,18 @@ class SocialMediaModule(BaseModule):
             if reddit_results:
                 results["reddit"] = reddit_results
                 total_results += len(reddit_results)
+        
+        # Search GitHub
+        github_results = await self._search_github(email, phone, name)
+        if github_results:
+            results["github"] = github_results
+            total_results += len(github_results)
+        
+        # Search TikTok
+        tiktok_results = await self._search_tiktok(email, phone, name)
+        if tiktok_results:
+            results["tiktok"] = tiktok_results
+            total_results += len(tiktok_results)
         
         # Generic social media search (no API required)
         generic_results = await self._search_generic(email, phone, name)
@@ -172,6 +208,16 @@ class SocialMediaModule(BaseModule):
                 "linkedin.com",
                 "github.com",
                 "reddit.com",
+                "tiktok.com/@",
+                "pinterest.com",
+                "youtube.com/@",
+                "discord.com/users",
+                "t.me",
+                "snapchat.com/add",
+                "twitch.tv",
+                "medium.com/@",
+                "dev.to",
+                "gitlab.com",
             ]
             
             if name:
@@ -190,6 +236,111 @@ class SocialMediaModule(BaseModule):
                             })
                     except:
                         pass
+            
+            return results
+        except Exception as e:
+            return [{"error": str(e)}]
+    
+    async def _search_github(
+        self,
+        email: Optional[str] = None,
+        phone: Optional[str] = None,
+        name: Optional[str] = None,
+    ) -> Optional[list]:
+        """Search GitHub for users and repositories."""
+        try:
+            results = []
+            headers = {"Accept": "application/vnd.github.v3+json"}
+            
+            if name:
+                # Search for user by username
+                response = await self.client.get(
+                    f"https://api.github.com/users/{name}",
+                    headers=headers,
+                )
+                if response.status_code == 200:
+                    user_data = response.json()
+                    results.append({
+                        "type": "user",
+                        "login": user_data.get("login"),
+                        "name": user_data.get("name"),
+                        "email": user_data.get("email"),
+                        "company": user_data.get("company"),
+                        "location": user_data.get("location"),
+                        "bio": user_data.get("bio"),
+                        "public_repos": user_data.get("public_repos"),
+                        "followers": user_data.get("followers"),
+                        "following": user_data.get("following"),
+                        "html_url": user_data.get("html_url"),
+                    })
+                
+                # Search for repositories
+                search_response = await self.client.get(
+                    f"https://api.github.com/search/users",
+                    headers=headers,
+                    params={"q": name, "per_page": 10}
+                )
+                if search_response.status_code == 200:
+                    search_data = search_response.json()
+                    items = search_data.get("items", [])
+                    for item in items:
+                        results.append({
+                            "type": "search_result",
+                            "login": item.get("login"),
+                            "html_url": item.get("html_url"),
+                            "score": item.get("score"),
+                        })
+            
+            if email:
+                # Search commits by email
+                commit_response = await self.client.get(
+                    f"https://api.github.com/search/commits",
+                    headers={**headers, "Accept": "application/vnd.github.cloak-preview+json"},
+                    params={"q": f"author-email:{email}", "per_page": 10}
+                )
+                if commit_response.status_code == 200:
+                    commit_data = commit_response.json()
+                    for commit in commit_data.get("items", []):
+                        results.append({
+                            "type": "commit",
+                            "sha": commit.get("sha"),
+                            "author": commit.get("author", {}).get("login"),
+                            "repository": commit.get("repository", {}).get("full_name"),
+                            "html_url": commit.get("html_url"),
+                        })
+            
+            return results
+        except Exception as e:
+            return [{"error": str(e)}]
+    
+    async def _search_tiktok(
+        self,
+        email: Optional[str] = None,
+        phone: Optional[str] = None,
+        name: Optional[str] = None,
+    ) -> Optional[list]:
+        """Search TikTok for users (limited public API)."""
+        try:
+            results = []
+            
+            if name:
+                # TikTok doesn't have a public API for user search
+                # We can try to check if a username exists by probing the profile URL
+                username = name.lower().replace(" ", "")
+                url = f"https://www.tiktok.com/@{username}"
+                
+                try:
+                    response = await self.client.head(url, follow_redirects=True)
+                    if response.status_code == 200:
+                        results.append({
+                            "platform": "tiktok",
+                            "username": username,
+                            "url": url,
+                            "found": True,
+                            "note": "Profile page exists (public API not available)"
+                        })
+                except:
+                    pass
             
             return results
         except Exception as e:

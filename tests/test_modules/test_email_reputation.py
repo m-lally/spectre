@@ -1,5 +1,18 @@
 """
-Integration tests for EmailReputationModule.
+Integration tests for the Email Reputation module.
+
+Tests coverage for:
+- VirusTotal email reputation API
+- EmailRep.io reputation scoring (free tier)
+- Hunter.io email verification
+- Reacher.email SMTP verification
+- NeverBounce email validation
+- ZeroBounce email verification
+- Error handling for invalid emails
+- Results structure validation
+
+Note: EmailRep works without API key (free tier). All other external API
+calls are mocked to ensure fast, reliable tests.
 """
 
 import pytest

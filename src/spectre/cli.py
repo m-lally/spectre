@@ -819,20 +819,35 @@ def history_stats() -> None:
 
 
 @app.command()
-def serve(
+def api(
     host: str = typer.Option("0.0.0.0", "--host", "-h", help="Host to bind to"),
     port: int = typer.Option(8000, "--port", "-p", help="Port to bind to"),
 ) -> None:
     """
     Start the Spectre API server.
-    
+
     Provides REST API endpoints for OSINT searches, history, cache, and configuration.
+
+    **Examples:**
+    - Start API server: spectre api
+    - Start on custom port: spectre api --port 8080
+    - Start on specific host: spectre api --host 127.0.0.1
+
+    **Access the Web UI:**
+    Open http://localhost:8000 in your browser after starting the server.
+
+    **API Endpoints:**
+    - POST /api/v1/search - Perform OSINT search
+    - GET /api/v1/history - Get search history
+    - GET /api/v1/cache/stats - Get cache statistics
+    - DELETE /api/v1/cache - Clear cache
+    - GET /api/v1/config - Get configuration
     """
     from .api import run_api
-    
+
     console.print(f"[bold green]Starting Spectre API server on {host}:{port}[/bold green]")
     console.print(f"[cyan]API documentation available at http://{host}:{port}/docs[/cyan]\n")
-    
+
     run_api(host=host, port=port)
 
 

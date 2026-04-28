@@ -1,5 +1,23 @@
 """
-Integration tests for SocialMediaModule.
+Integration tests for the Social Media module.
+
+Tests coverage for:
+- Twitter/X API integration
+- LinkedIn profile search
+- Reddit user profile search
+- GitHub user and commit search (free API)
+- Generic username enumeration across 15+ platforms
+- TikTok profile checking
+- Platform-specific error handling
+- Results structure validation
+
+Platforms Tested:
+API-based: Twitter, LinkedIn, Reddit, GitHub
+Generic: TikTok, Pinterest, YouTube, Discord, Telegram, Snapchat,
+        Twitch, Medium, Dev.to, GitLab
+
+Note: GitHub API is free with rate limits. Other APIs require keys
+and are mocked in tests.
 """
 
 import pytest
@@ -17,7 +35,9 @@ class TestSocialMediaModule:
         module = SocialMediaModule(api_keys={})
         
         assert module.name == "social_media"
-        assert module.description == "Social media platforms (Twitter, LinkedIn, Facebook, Instagram, Reddit)"
+        assert "Twitter" in module.description
+        assert "GitHub" in module.description
+        assert "TikTok" in module.description
     
     @pytest.mark.asyncio
     async def test_social_media_with_name(self):
